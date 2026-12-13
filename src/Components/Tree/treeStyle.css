@@ -1,7 +1,46 @@
 .treeContainer{
     position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.treeSvg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.treeNode{
+    position: absolute;
+    translate: -50% -50%;
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: clamp(1.5rem, 5vw, 3.5rem);
+    height: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 50%;
+    font-size: clamp(0.7rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    color: #666;
+    border: clamp(2px, 0.5vw, 5px) rgb(209, 142, 17) solid;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.treeNode .number{
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+    border-radius: 50%;
 }
 
 .treeNode:hover{

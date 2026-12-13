@@ -21,3 +21,37 @@
 .number.input:hover{
     background-image:  radial-gradient(circle, rgba(79,79,126,0.969625350140056) 3%, rgba(146,91,108,0.63) 100%, rgba(255,255,255,0) 100%);
 }
+
+@media (max-width: 768px) {
+    .inputBox {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+        box-sizing: border-box;
+        gap: 0.25rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 1rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .inputBox .number {
+        width: 3ch;
+        height: 3ch;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .inputBox {
+        gap: 0.15rem;
+        padding: 0.2rem 0.35rem;
+    }
+
+    .inputBox .number {
+        width: 2.6ch;
+        height: 2.6ch;
+        font-size: 0.85rem;
+        padding: 0;
+    }
+}

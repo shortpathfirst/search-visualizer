@@ -10,8 +10,7 @@
 }
 
 .button,button[disabled]:hover{
-    margin: 2rem;
-    margin-bottom: 1rem;
+    margin: 1rem;
     /* Font */
     font-family: "Roboto", sans-serif;
     font-size: 16px;
@@ -65,5 +64,43 @@ button[disabled],button:hover,button:focus{
 
 .dropdown:hover .dropdownContent {
     display: block;
+}
+
+@media (max-width: 768px) {
+    .buttonContainer {
+        max-width: 100%;
+        box-sizing: border-box;
+        border-width: 6px;
+        padding: 4px;
+    }
+
+    .buttonContainer > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .button, button[disabled]:hover {
+        margin: 0.5rem;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .dropdownContent {
+        margin-top: -0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .buttonContainer {
+        border-width: 4px;
+        padding: 2px;
+    }
+
+    .button, button[disabled]:hover {
+        margin: 0.35rem;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
 }
   
