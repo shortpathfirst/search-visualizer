@@ -10,6 +10,7 @@ description: string[] = ["Complexity: O(n log n)"];
 arraySequence: number[][] = [];
 
   order(array: number[]): number[] {
+    this.arraySequence = [];
     this.quicksort(array,0,array.length-1);
     return array;
   }
@@ -49,10 +50,13 @@ arraySequence: number[][] = [];
     }
   }
     private randomPartition(array:number[],start:number, end:number){
-        let q_random=Math.floor(Math.random()*end);
-        let temp = array[q_random];
-        array[q_random] = array[end];
-        array[end] = temp;
+        let q_random = start + Math.floor(Math.random() * (end - start + 1));
+        if (q_random !== end) {
+          let temp = array[q_random];
+          array[q_random] = array[end];
+          array[end] = temp;
+          this.arraySequence.push([q_random, end]);
+        }
         return this.partition(array,start,end);
         
     }

@@ -46,7 +46,7 @@ button[disabled],button:hover,button:focus{
     margin-top: -1rem;
     display: none;
     position: absolute;
-    background-color:rgba(152, 152, 197, 0.63);
+    background-color:rgba(152, 152, 197, 0.93);
     min-width: 200px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
@@ -60,7 +60,7 @@ button[disabled],button:hover,button:focus{
     user-select: none;
 }
 .dropdownContent:hover{
-    background-color:rgba(158, 158, 216, 0.63);
+    background-color:rgba(158, 158, 216, 0.98);
 }
 
 .dropdown:hover .dropdownContent {

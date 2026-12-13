@@ -9,6 +9,7 @@ export class MergeSortVisual implements Sorter{
   bubbleSort = new BubbleSort();
 
   order(array: number[]): number[] {
+    this.arraySequence = [];
     let arrayObject:ArrayObject = new ArrayObject();
     //couple array with indexes
     for(let i=0;i<array.length;i++){

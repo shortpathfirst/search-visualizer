@@ -7,17 +7,18 @@ description: string[] = ["Complexity: O(n log n)","Non stabile","In loco"];
 arraySequence: number[][] = [];
 
   order(array: number[]): number[] {
+    this.arraySequence = [];
     this.heapSort(array);
     return array;
   }
  private parent(i:number){
-    return i/2;
+    return Math.floor((i - 1) / 2);
   }
   private left(i:number){
-    return 2*i;
+    return 2 * i + 1;
   }
   private right(i:number){
-    return 2*i+1;
+    return 2 * i + 2;
   }
   private  max_heapify(array:number[],i:number,heapsize:number){//O(altezza albero), O(logn)
     let l = this.left(i);
@@ -40,8 +41,8 @@ arraySequence: number[][] = [];
 
   //ALTERNATIVE IMPLEMENTATION
   private max_heapify2(array:number[],i:number,length:number){
-    let left = 2 * i; //left child index
-    let right = 2 * i + 1; //right child index
+    let left = 2 * i + 1; //left child index
+    let right = 2 * i + 2; //right child index
     let maximum;
     if (right < length) { //Right child exists?
       if (array[left] >= array[right]) { //compare children to find maximum
@@ -70,13 +71,13 @@ arraySequence: number[][] = [];
   private heapSort(array:number[]){
     let heapsize=array.length;
     this.build_max_heap(array,heapsize);//build max heap
-    for(let i=heapsize-1; i>=0; i--){
+    for(let i=heapsize-1; i>0; i--){
       let temp = array[0];
       array[0] = array[i];
       array[i] = temp; //delete root
       this.arraySequence.push([0,i]);
       heapsize--;
-      this.max_heapify(array,0,i); //build max heap again
+      this.max_heapify(array,0,heapsize); //build max heap again
     }
   }
 

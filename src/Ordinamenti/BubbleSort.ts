@@ -9,8 +9,8 @@ export class BubbleSort implements Sorter {
   arraySequence:number[][]= [];
 
   order(array: number[]): number[] {
-
-    let k = array.length;
+    this.arraySequence = [];
+    let k = array.length - 1;
     let last = 0;
 
     while(k>=1){
