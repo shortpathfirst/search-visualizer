@@ -11,11 +11,12 @@ type Props = {
   sortingArray: number[],
   highlightedBars: number[],
   handleChange: (newVal: number, index: number) => void,
+  isDisabled: boolean,
 }
 
 const PAD = 35;
 
-function TreeVisual({ sortingArray, highlightedBars, handleChange }: Props) {
+function TreeVisual({ sortingArray, highlightedBars, handleChange, isDisabled }: Props) {
   const [treePositions, setTreePos] = useState<Position[]>([]);
 
   useEffect(() => {
@@ -81,6 +82,7 @@ function TreeVisual({ sortingArray, highlightedBars, handleChange }: Props) {
               onChange={ev => { handleChange(+ev.target.value, i) }}
               value={sortingArray[i]}
               type='tel'
+              disabled={isDisabled}
             />
           </div>
         );

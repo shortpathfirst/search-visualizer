@@ -6,9 +6,10 @@ type Props = {
     sortingArray: number[],
     handleChange: (newVal: number, index: number) => void,
     highlightedBars: number[],
+    isDisabled: boolean,
 }
 
-function InputArray({ array, sortingArray, handleChange, highlightedBars }: Props) {
+function InputArray({ array, sortingArray, handleChange, highlightedBars, isDisabled }: Props) {
 
     const getBarColor = (index: number) => {
         return (index === highlightedBars[0] || index === highlightedBars[1]) ?
@@ -25,7 +26,7 @@ function InputArray({ array, sortingArray, handleChange, highlightedBars }: Prop
                             className='number input'
                             onFocus={() => handleChange(0, index)}
                             onChange={ev => { handleChange(+ev.target.value, index) }}
-                            value={num} type='tel'>
+                            value={num} type='tel' disabled={isDisabled}>
 
                         </input>;
                     })

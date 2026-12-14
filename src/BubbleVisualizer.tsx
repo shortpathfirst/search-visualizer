@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { Sorter } from './Ordinamenti/Sorter';
 import Bars from './Components/Bars/Bars';
@@ -20,6 +20,15 @@ function BubbleVisualizer() {
   const [message, changeMessage] = useState('');
   const [isButtonDisabled, setButtonDisabled] = useState(false);
   const [isHeap, setHeap] = useState(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
 
   function handleChange(newVal: number, index: number) {
     const newArray = numbersArray.map((value, i) => {
@@ -41,13 +50,15 @@ function BubbleVisualizer() {
     const numberSwaps = sortAlgorithm.arraySequence.length;
 
     // Swap the sorting array
-    let copy = [...numbersArray];
     let index = 0;
     const interval = setInterval(() => {
       if (sortAlgorithm.arraySequence.length > index) {
-        let [i, j] = sortAlgorithm.arraySequence[index];
-        [copy[i], copy[j]] = [copy[j], copy[i]];//Swap
-        setSortingArray(copy);
+        const [i, j] = sortAlgorithm.arraySequence[index];
+        setSortingArray(previous => {
+          const next = [...previous];
+          [next[i], next[j]] = [next[j], next[i]];
+          return next;
+        });
         setHighlightedBars([i, j]);
         index++;
       } else {
@@ -55,8 +66,10 @@ function BubbleVisualizer() {
         setButtonDisabled(false);
         changeMessage(`${sortAlgorithm.name} performed in ${(end - start).toFixed(2)} ms with ${numberSwaps} swaps`);
         clearInterval(interval);
+        intervalRef.current = null;
       }
     }, 100);
+    intervalRef.current = interval;
   }
 
   const onReset = () => {
@@ -83,10 +96,11 @@ function BubbleVisualizer() {
         array={numbersArray}
         sortingArray={sortingArray}
         highlightedBars={highlightedBars}
+        isDisabled={isButtonDisabled}
         handleChange={handleChange} />
       {
         isHeap ?
-          <TreeVisual sortingArray={sortingArray} highlightedBars={highlightedBars} handleChange={handleChange}></TreeVisual> :
+          <TreeVisual sortingArray={sortingArray} highlightedBars={highlightedBars} isDisabled={isButtonDisabled} handleChange={handleChange}></TreeVisual> :
           <Bars sortingArray={sortingArray} highlightedBars={highlightedBars}></Bars>
       }
 
